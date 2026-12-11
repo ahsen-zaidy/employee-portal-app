@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Employee Portal — raise requests, submit expense claims and manage approvals.">
+  <title>Sign in · Employee Portal</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="login-page">
+    <!-- Brand / marketing panel -->
+    <section class="login-hero" aria-labelledby="hero-title">
+      <div class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">EP</span>
+        <span class="brand-text"><span class="brand-name">Employee Portal</span><span class="brand-sub">Requests &amp; expenses</span></span>
+      </div>
+      <div>
+        <h1 id="hero-title">Everything you need, one request away.</h1>
+        <p>Raise IT, travel and stationery requests, submit expense claims with receipts, and track every approval in real time.</p>
+        <ul class="feature-list" role="list" id="feature-list"></ul>
+      </div>
+      <p class="login-hero-foot">Demo app · all data is stored locally in your browser.</p>
+    </section>
+
+    <!-- Sign-in panel -->
+    <main class="login-panel">
+      <div class="card login-card">
+        <h2>Sign in</h2>
+        <p class="page-subtitle">Choose a role and a demo user to continue.</p>
+
+        <form id="login-form" novalidate>
+          <fieldset class="field">
+            <legend class="field-label">Role<span class="req" aria-hidden="true">*</span></legend>
+            <div class="radio-cards radio-cards--2">
+              <label class="radio-card">
+                <input type="radio" name="role" value="employee" checked>
+                <span class="radio-card-body">
+                  <span class="type-chip type-chip--it" data-icon="user"></span>
+                  <span class="radio-card-title">Employee</span>
+                  <span class="radio-card-desc">Raise requests &amp; submit expenses</span>
+                </span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="role" value="manager">
+                <span class="radio-card-body">
+                  <span class="type-chip type-chip--expense" data-icon="briefcase"></span>
+                  <span class="radio-card-title">Manager / Admin</span>
+                  <span class="radio-card-desc">Review, approve &amp; analyse</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="field-label" for="user">Sign in as<span class="req" aria-hidden="true">*</span></label>
+            <select class="select" id="user" name="user" required></select>
+          </div>
+
+          <div class="user-option-preview" id="user-preview" aria-live="polite"></div>
+
+          <p class="demo-note" id="demo-note"><span data-icon="info"></span><span>This is a mock login — no password needed. Your role is remembered until you sign out.</span></p>
+
+          <button type="submit" class="btn btn--primary btn--block">Continue</button>
+        </form>
+
+        <div class="login-foot">
+          <span id="data-status"></span>
+          <button type="button" class="link-btn" id="reset-data">Reset demo data</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/requests.js"></script>
+  <script src="js/pages/login.js"></script>
+</body>
+</html>

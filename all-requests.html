@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Requests · Employee Portal</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="all-requests" data-role="manager" data-title="All Requests">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content" id="main">
+        <div class="page-header">
+          <div>
+            <h1>All requests</h1>
+            <p class="page-subtitle">Full history across all employees. Select a row to review it, or sort by any column.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn--secondary" id="export-csv" data-icon="download">Export CSV</button>
+          </div>
+        </div>
+
+        <form class="card filter-bar" id="filters" role="search" aria-label="Filter all requests" novalidate>
+          <div class="field field--search">
+            <label class="field-label" for="q">Search</label>
+            <div class="input-icon">
+              <span data-icon="search"></span>
+              <input class="input" type="search" id="q" name="q" placeholder="ID, employee, keyword…" autocomplete="off">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="employee">Employee</label>
+            <select class="select" id="employee" name="employee"></select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="type">Type</label>
+            <select class="select" id="type" name="type"></select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="status">Status</label>
+            <select class="select" id="status" name="status"></select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="from">From</label>
+            <input class="input" type="date" id="from" name="from">
+          </div>
+          <div class="field">
+            <label class="field-label" for="to">To</label>
+            <input class="input" type="date" id="to" name="to">
+          </div>
+          <div class="filter-actions">
+            <button type="reset" class="btn btn--ghost" data-icon="x">Clear</button>
+          </div>
+        </form>
+
+        <div class="results-bar">
+          <p class="results-count" id="results-count" aria-live="polite"></p>
+          <p class="muted small" id="results-summary"></p>
+        </div>
+
+        <section class="card table-card" id="records" aria-label="All requests"></section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/requests.js"></script>
+  <script src="js/decisions.js"></script>
+  <script src="js/record-table.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/all-requests.js"></script>
+</body>
+</html>

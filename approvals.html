@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Approval Queue · Employee Portal</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="approvals" data-role="manager" data-title="Approval Queue">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content" id="main">
+        <div class="page-header">
+          <div>
+            <h1>Approval queue</h1>
+            <p class="page-subtitle">Pending requests and expense claims from every employee. Rejections need a comment.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn--secondary" href="all-requests.html" data-icon="layers">All requests</a>
+          </div>
+        </div>
+
+        <section class="grid grid--stats grid--stats-4" id="queue-stats" aria-label="Queue summary"></section>
+
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="Filter queue by kind" id="queue-tabs">
+            <button type="button" class="tab" role="tab" aria-selected="true" aria-controls="queue" data-kind="">All <span class="tab-count" data-count=""></span></button>
+            <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="queue" data-kind="request" tabindex="-1">Requests <span class="tab-count" data-count="request"></span></button>
+            <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="queue" data-kind="expense" tabindex="-1">Expenses <span class="tab-count" data-count="expense"></span></button>
+          </div>
+          <div class="toolbar-group">
+            <label class="field-label" for="queue-sort">Sort</label>
+            <select class="select" id="queue-sort">
+              <option value="oldest">Oldest first</option>
+              <option value="newest">Newest first</option>
+              <option value="priority">Priority</option>
+              <option value="amount">Highest amount</option>
+            </select>
+          </div>
+        </div>
+
+        <section class="queue-grid" id="queue" role="tabpanel" aria-live="polite" aria-label="Pending items"></section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/requests.js"></script>
+  <script src="js/decisions.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/approvals.js"></script>
+</body>
+</html>

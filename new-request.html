@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Request · Employee Portal</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="new-request" data-role="employee" data-title="New Request">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content" id="main">
+        <div class="page-header">
+          <div>
+            <h1>New request</h1>
+            <p class="page-subtitle">Pick a request type. The form shows only the fields that type needs.</p>
+          </div>
+        </div>
+
+        <div class="grid grid--main-aside">
+          <form class="card form-card" id="request-form" novalidate>
+            <!-- 1. Type selector -->
+            <fieldset class="form-section field" id="type-field">
+              <legend class="form-section-title">Request type<span class="req" aria-hidden="true">*</span></legend>
+              <p class="form-section-desc">What do you need help with?</p>
+              <div class="radio-cards">
+                <label class="radio-card">
+                  <input type="radio" name="type" value="IT">
+                  <span class="radio-card-body">
+                    <span class="type-chip type-chip--it" data-icon="monitor"></span>
+                    <span class="radio-card-title">IT Support</span>
+                    <span class="radio-card-desc">Hardware, software, access</span>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="type" value="Travel">
+                  <span class="radio-card-body">
+                    <span class="type-chip type-chip--travel" data-icon="plane"></span>
+                    <span class="radio-card-title">Travel</span>
+                    <span class="radio-card-desc">Trips &amp; business travel</span>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="type" value="Stationery">
+                  <span class="radio-card-body">
+                    <span class="type-chip type-chip--stationery" data-icon="pen"></span>
+                    <span class="radio-card-title">Stationery</span>
+                    <span class="radio-card-desc">Office supplies</span>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="type" value="Other">
+                  <span class="radio-card-body">
+                    <span class="type-chip type-chip--other" data-icon="dots"></span>
+                    <span class="radio-card-title">Other</span>
+                    <span class="radio-card-desc">Anything else</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Shown until a type is chosen -->
+            <div class="form-section" id="type-placeholder">
+              <div class="empty-state">
+                <span data-icon="layers"></span>
+                <p class="empty-title">Choose a request type</p>
+                <p>The details for that type will appear here.</p>
+              </div>
+            </div>
+
+            <!-- 2a. IT Support -->
+            <fieldset class="form-section type-section" data-type-section="IT" hidden disabled>
+              <legend class="form-section-title">IT support details</legend>
+              <p class="form-section-desc">Tell the IT team what's wrong and how urgent it is.</p>
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field-label" for="it_category">Issue category<span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="it_category" name="it_category">
+                    <option value="">Select a category</option>
+                    <option>Hardware</option>
+                    <option>Software</option>
+                    <option>Access &amp; Permissions</option>
+                    <option>Network</option>
+                    <option>Email</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="it_urgency">Urgency<span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="it_urgency" name="it_urgency">
+                    <option value="">Select urgency</option>
+                    <option>Low</option>
+                    <option>Medium</option>
+                    <option>High</option>
+                    <option>Critical</option>
+                  </select>
+                  <p class="field-hint">Critical = you can't work at all.</p>
+                </div>
+                <div class="field field--full">
+                  <label class="field-label" for="it_issue">Issue summary<span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="text" id="it_issue" name="it_issue" placeholder="e.g. External monitor not detected" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="it_asset">Asset tag <span class="optional">(optional)</span></label>
+                  <input class="input" type="text" id="it_asset" name="it_asset" placeholder="e.g. LT-1234" autocomplete="off">
+                  <p class="field-hint">You'll find it on the sticker under your device.</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 2b. Travel -->
+            <fieldset class="form-section type-section" data-type-section="Travel" hidden disabled>
+              <legend class="form-section-title">Travel details</legend>
+              <p class="form-section-desc">Where are you going, and when?</p>
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field-label" for="tr_destination">Destination<span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="text" id="tr_destination" name="tr_destination" placeholder="e.g. London" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="tr_mode">Travel mode<span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="tr_mode" name="tr_mode">
+                    <option value="">Select a mode</option>
+                    <option>Flight</option>
+                    <option>Train</option>
+                    <option>Car</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="tr_departure">Departure date<span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="date" id="tr_departure" name="tr_departure">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="tr_return">Return date<span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="date" id="tr_return" name="tr_return">
+                </div>
+                <div class="field field--full">
+                  <label class="field-label" for="tr_purpose">Purpose of trip<span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="text" id="tr_purpose" name="tr_purpose" placeholder="e.g. Quarterly business review with client" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="tr_cost">Estimated cost <span class="optional">(optional)</span></label>
+                  <div class="input-group">
+                    <span class="input-prefix">$</span>
+                    <input class="input" type="number" id="tr_cost" name="tr_cost" min="0" step="1" inputmode="decimal" placeholder="0">
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 2c. Stationery -->
+            <fieldset class="form-section type-section" data-type-section="Stationery" hidden disabled>
+              <legend class="form-section-title">Stationery details</legend>
+              <p class="form-section-desc">Supplies are delivered to your location within 2 working days.</p>
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label class="field-label" for="st_item">Item<span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="text" id="st_item" name="st_item" list="stationery-items" placeholder="Start typing or pick from the list" autocomplete="off">
+                  <datalist id="stationery-items">
+                    <option value="Notebooks (A5)"></option>
+                    <option value="Ballpoint pens (box of 12)"></option>
+                    <option value="Sticky notes"></option>
+                    <option value="Printer paper (ream)"></option>
+                    <option value="Whiteboard markers"></option>
+                    <option value="Highlighters (set of 6)"></option>
+                    <option value="Desk organizer"></option>
+                    <option value="Stapler"></option>
+                  </datalist>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="st_quantity">Quantity<span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="number" id="st_quantity" name="st_quantity" min="1" max="100" step="1" inputmode="numeric" value="1">
+                  <p class="field-hint">Between 1 and 100.</p>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="st_location">Delivery location<span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="st_location" name="st_location">
+                    <option value="">Select a location</option>
+                    <option>Floor 1 · Mailroom</option>
+                    <option>Floor 2 · Desk area</option>
+                    <option>Floor 3 · Desk area</option>
+                    <option>Floor 4 · Reception</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 2d. Other -->
+            <fieldset class="form-section type-section" data-type-section="Other" hidden disabled>
+              <legend class="form-section-title">Request details</legend>
+              <p class="form-section-desc">Describe what you need in your own words.</p>
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label class="field-label" for="ot_subject">Subject<span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="text" id="ot_subject" name="ot_subject" placeholder="e.g. Ergonomic chair" autocomplete="off">
+                </div>
+                <div class="field field--full">
+                  <div class="field-row">
+                    <label class="field-label" for="ot_description">Description<span class="req" aria-hidden="true">*</span></label>
+                    <span class="char-count" data-count-for="ot_description"></span>
+                  </div>
+                  <textarea class="textarea" id="ot_description" name="ot_description" data-max="1000" placeholder="Give as much detail as you can (at least 20 characters)."></textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 3. Common fields -->
+            <section class="form-section" aria-labelledby="common-title">
+              <h2 class="form-section-title" id="common-title">Priority &amp; comments</h2>
+              <p class="form-section-desc">Help your manager understand how quickly this is needed.</p>
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field-label" for="priority">Priority<span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="priority" name="priority">
+                    <option value="">Select priority</option>
+                    <option>Low</option>
+                    <option selected>Medium</option>
+                    <option>High</option>
+                  </select>
+                </div>
+                <div class="field field--full">
+                  <div class="field-row">
+                    <label class="field-label" for="comments">Comments <span class="optional">(optional)</span></label>
+                    <span class="char-count" data-count-for="comments"></span>
+                  </div>
+                  <textarea class="textarea" id="comments" name="comments" data-max="500" placeholder="Anything else your manager should know?"></textarea>
+                </div>
+              </div>
+            </section>
+
+            <div class="form-actions">
+              <button type="reset" class="btn btn--ghost">Clear form</button>
+              <button type="submit" class="btn btn--primary" data-icon="check">Submit request</button>
+            </div>
+          </form>
+
+          <aside class="stack">
+            <section class="card" aria-labelledby="how-title">
+              <h2 class="card-title" id="how-title">How approvals work</h2>
+              <ol class="timeline section">
+                <li class="timeline-item timeline-item--pending"><span class="timeline-dot" aria-hidden="true"></span><p><strong>Submit</strong></p><p class="muted small">Your request goes into the manager approval queue.</p></li>
+                <li class="timeline-item timeline-item--approved"><span class="timeline-dot" aria-hidden="true"></span><p><strong>Review</strong></p><p class="muted small">A manager approves it, or rejects it with a comment.</p></li>
+                <li class="timeline-item timeline-item--completed"><span class="timeline-dot" aria-hidden="true"></span><p><strong>Get notified</strong></p><p class="muted small">The bell icon shows every status change.</p></li>
+              </ol>
+            </section>
+            <section class="card" aria-labelledby="open-title">
+              <header class="card-header">
+                <h2 class="card-title" id="open-title">Your open requests</h2>
+                <a class="btn btn--ghost btn--sm" href="my-requests.html?status=Pending">View</a>
+              </header>
+              <div class="activity-list" id="open-requests"></div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/requests.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/new-request.js"></script>
+</body>
+</html>

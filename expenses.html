@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submit Expense · Employee Portal</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="expenses" data-role="employee" data-title="Submit Expense">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content" id="main">
+        <div class="page-header">
+          <div>
+            <h1>Submit an expense</h1>
+            <p class="page-subtitle">Claim back work-related spending. Attach a receipt so your manager can approve it quickly.</p>
+          </div>
+        </div>
+
+        <div class="grid grid--main-aside">
+          <form class="card form-card" id="expense-form" novalidate>
+            <section class="form-section" aria-labelledby="expense-details-title">
+              <h2 class="form-section-title" id="expense-details-title">Expense details</h2>
+              <p class="form-section-desc">All fields marked <span class="req">*</span> are required.</p>
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field-label" for="category">Category<span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="category" name="category"></select>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="amount">Amount (USD)<span class="req" aria-hidden="true">*</span></label>
+                  <div class="input-group">
+                    <span class="input-prefix">$</span>
+                    <input class="input" type="number" id="amount" name="amount" min="0.01" max="10000" step="0.01" inputmode="decimal" placeholder="0.00">
+                  </div>
+                  <p class="field-hint">Up to $10,000 per claim.</p>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="date">Date of expense<span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="date" id="date" name="date">
+                  <p class="field-hint">Must be within the last 90 days.</p>
+                </div>
+                <div class="field field--full">
+                  <div class="field-row">
+                    <label class="field-label" for="description">Description<span class="req" aria-hidden="true">*</span></label>
+                    <span class="char-count" data-count-for="description"></span>
+                  </div>
+                  <textarea class="textarea" id="description" name="description" data-max="500" placeholder="What was this for? e.g. Taxi from the airport to the client office."></textarea>
+                </div>
+              </div>
+            </section>
+
+            <section class="form-section" aria-labelledby="receipt-title">
+              <h2 class="form-section-title" id="receipt-title">Receipt<span class="req" aria-hidden="true">*</span></h2>
+              <p class="form-section-desc">Images (JPG, PNG, GIF, WEBP) or PDF, up to 2 MB. Images are resized before saving to keep browser storage small.</p>
+              <div class="field" id="receipt-field">
+                <label class="dropzone" id="dropzone" for="receipt">
+                  <span class="dropzone-icon" data-icon="upload"></span>
+                  <span class="dropzone-title"><span>Click to upload</span> or drag and drop</span>
+                  <span class="small">JPG, PNG, GIF, WEBP or PDF · max 2 MB</span>
+                  <input type="file" id="receipt" name="receipt" accept="image/jpeg,image/png,image/gif,image/webp,application/pdf,.jpg,.jpeg,.png,.gif,.webp,.pdf">
+                </label>
+                <div class="file-preview" id="file-preview" hidden></div>
+              </div>
+            </section>
+
+            <div class="form-actions">
+              <button type="reset" class="btn btn--ghost">Clear form</button>
+              <button type="submit" class="btn btn--primary" data-icon="check">Submit expense</button>
+            </div>
+          </form>
+
+          <aside class="stack">
+            <section class="card" aria-labelledby="month-title">
+              <header class="card-header">
+                <div>
+                  <h2 class="card-title" id="month-title">This month</h2>
+                  <p class="card-subtitle" id="month-label"></p>
+                </div>
+              </header>
+              <p class="stat-value" id="month-total">$0.00</p>
+              <p class="stat-meta" id="month-meta"></p>
+            </section>
+            <section class="card" aria-labelledby="recent-title">
+              <header class="card-header">
+                <h2 class="card-title" id="recent-title">Recent claims</h2>
+                <a class="btn btn--ghost btn--sm" href="my-requests.html?type=Expense">View all</a>
+              </header>
+              <div class="activity-list" id="recent-claims"></div>
+            </section>
+            <section class="card" aria-labelledby="policy-title">
+              <h2 class="card-title" id="policy-title">Expense policy</h2>
+              <ul class="policy-list">
+                <li>Claims must be submitted within 90 days.</li>
+                <li>A receipt is required for every claim.</li>
+                <li>Alcohol and personal items are not reimbursable.</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/requests.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/expenses.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Employee Portal</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="dashboard" data-role="employee" data-title="Dashboard">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content" id="main">
+        <div class="page-header">
+          <div>
+            <h1 id="greeting">Dashboard</h1>
+            <p class="page-subtitle">Here's an overview of your requests and expense claims.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn--secondary" href="expenses.html" data-icon="receipt">Submit expense</a>
+            <a class="btn btn--primary" href="new-request.html" data-icon="plus">New request</a>
+          </div>
+        </div>
+
+        <!-- Summary cards -->
+        <section class="grid grid--stats" id="stats" aria-label="Summary"></section>
+
+        <!-- Charts -->
+        <section class="grid grid--2" aria-label="Charts">
+          <article class="card chart-card">
+            <header class="card-header">
+              <div>
+                <h2 class="card-title">Requests by type</h2>
+                <p class="card-subtitle">All of your submissions, including expense claims</p>
+              </div>
+            </header>
+            <div class="chart-wrap">
+              <canvas id="chart-by-type" role="img" aria-label="Bar chart of your submissions by request type"></canvas>
+            </div>
+            <div class="chart-table" id="table-by-type"></div>
+          </article>
+
+          <article class="card chart-card">
+            <header class="card-header">
+              <div>
+                <h2 class="card-title">Expenses submitted</h2>
+                <p class="card-subtitle">Total amount claimed per month, last 6 months</p>
+              </div>
+            </header>
+            <div class="chart-wrap">
+              <canvas id="chart-expense-trend" role="img" aria-label="Line chart of expense amounts submitted per month"></canvas>
+            </div>
+            <div class="chart-table" id="table-expense-trend"></div>
+          </article>
+        </section>
+
+        <!-- Activity + quick actions -->
+        <section class="grid grid--main-aside section">
+          <article class="card">
+            <header class="card-header">
+              <div>
+                <h2 class="card-title">Recent activity</h2>
+                <p class="card-subtitle">Your latest submissions</p>
+              </div>
+              <a href="my-requests.html" class="btn btn--ghost btn--sm">View all</a>
+            </header>
+            <div class="activity-list" id="recent-activity"></div>
+          </article>
+
+          <aside class="card" aria-labelledby="quick-actions-title">
+            <header class="card-header">
+              <h2 class="card-title" id="quick-actions-title">Quick actions</h2>
+            </header>
+            <nav class="quick-actions" id="quick-actions" aria-label="Quick actions"></nav>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/requests.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+</body>
+</html>
